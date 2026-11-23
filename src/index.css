@@ -106,7 +106,7 @@
     background-color: var(--background);
     background-image:
       linear-gradient(
-        color-mix(in oklch, var(--background) 66%, transparent),
+        color-mix(in oklch, var(--background) 50%, transparent),
         color-mix(in oklch, var(--background) 68%, transparent)
       ),
       url("./assets/pergaminho.jpg");

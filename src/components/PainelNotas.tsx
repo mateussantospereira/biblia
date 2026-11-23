@@ -1,4 +1,4 @@
-import notasTopo from "@/assets/notas-topo.png";
+import notasTopo from "@/assets/znamenie.jpg";
 import { ListaDeNotas } from "@/components/ListaDeNotas";
 import type { Nota } from "@/lib/biblia";
 
