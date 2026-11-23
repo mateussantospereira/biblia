@@ -28,7 +28,7 @@ export function useCapitulo(estado: Estado) {
         if (!ativo) return;
         setCarregado({ chave, capitulo });
         document.title = `${capitulo.nome} ${capitulo.capitulo} — ${capitulo.versaoNome}`;
-        document.querySelector<HTMLElement>(".leitor")?.scrollTo({ top: 0 });
+        document.querySelector<HTMLElement>(".leitor__texto")?.scrollTo({ top: 0 });
       })
       .catch((erro) => {
         if (!ativo) return;

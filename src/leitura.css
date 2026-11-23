@@ -464,8 +464,22 @@
     max-width: none;
     height: 100%;
     min-height: 0;
+    overflow: hidden;
+    padding: 1rem 0.5rem 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* igual às notas: cabeçalho fora da rolagem, só o texto rola */
+  .leitor__cabecalho {
+    flex-shrink: 0;
+  }
+
+  .leitor__texto {
+    flex: 1;
+    min-height: 0;
     overflow-y: auto;
-    padding: 1rem 0.5rem 3rem;
+    padding-bottom: 3rem;
     scrollbar-width: thin;
   }
 

@@ -27,7 +27,7 @@ export function ConteudoDoCapitulo({ capitulo, trocando, erro }: Props) {
 
   return (
     <article className={classe}>
-      <header>
+      <header className="leitor__cabecalho">
         <h1 className="leitor__titulo">{capitulo.nome} {capitulo.capitulo}</h1>
         <p className="leitor__fonte">{capitulo.versaoNome}</p>
       </header>

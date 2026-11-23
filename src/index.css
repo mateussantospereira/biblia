@@ -43,7 +43,7 @@
 
 :root {
   --background: oklch(0.965 0.014 85);
-  --foreground: oklch(0.24 0.03 55);
+  --foreground: oklch(0.22 0.03 55);
 
   /* Derivados de bg/fg — não precisa ajustar. */
   --primary: var(--foreground);
@@ -106,8 +106,9 @@
     background-color: var(--background);
     background-image:
       linear-gradient(
-        color-mix(in oklch, var(--background) 50%, transparent),
-        color-mix(in oklch, var(--background) 68%, transparent)
+        color-mix(in oklch, var(--background) 39%, transparent),
+        color-mix(in oklch, var(--background) 68%, transparent),
+        color-mix(in oklch, var(--background) 52%, transparent)
       ),
       url("./assets/pergaminho.jpg");
     background-size: cover;
