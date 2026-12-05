@@ -54,7 +54,7 @@
     var(--foreground) 60%,
     var(--background)
   );
-  --accent: color-mix(in oklch, var(--foreground) 8%, var(--background));
+  --accent: color-mix(in oklch, oklch(0.42 0.08 60) 16%, var(--background));
   --accent-foreground: var(--foreground);
   --border: color-mix(in oklch, var(--foreground) 15%, var(--background));
   --input: color-mix(in oklch, var(--foreground) 15%, var(--background));
@@ -74,13 +74,13 @@
 
   --primary: var(--foreground);
   --primary-foreground: var(--background);
-  --muted: color-mix(in oklch, var(--foreground) 8%, var(--background));
+  --muted: color-mix(in oklch, var(--foreground) 12%, var(--background));
   --muted-foreground: color-mix(
     in oklch,
     var(--foreground) 65%,
     var(--background)
   );
-  --accent: color-mix(in oklch, var(--foreground) 10%, var(--background));
+  --accent: color-mix(in oklch, oklch(0.92 0.04 80) 24%, var(--background));
   --accent-foreground: var(--foreground);
   --border: color-mix(in oklch, var(--foreground) 14%, var(--background));
   --input: color-mix(in oklch, var(--foreground) 18%, var(--background));

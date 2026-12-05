@@ -125,6 +125,7 @@
 
 .topo__botao:hover:not(:disabled) {
   background: var(--accent);
+  border-color: var(--border);
 }
 
 .topo__botao:disabled {
@@ -422,7 +423,7 @@
   font: inherit;
   font-size: 0.95rem;
   padding: 0.2rem 0.35rem;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: 0;
   background: transparent;
   color: var(--foreground);
@@ -431,6 +432,7 @@
 
 .sumario__livro:hover {
   background: var(--accent);
+  border-color: var(--border);
 }
 
 .sumario__nome {
