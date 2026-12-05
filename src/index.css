@@ -43,7 +43,7 @@
 
 :root {
   --background: oklch(0.965 0.014 85);
-  --foreground: oklch(0.22 0.03 55);
+  --foreground: oklch(0.2 0.03 55);
 
   /* Derivados de bg/fg — não precisa ajustar. */
   --primary: var(--foreground);
@@ -69,8 +69,8 @@
 }
 
 .dark {
-  --background: oklch(0.19 0.015 65);
-  --foreground: oklch(0.92 0.015 85);
+  --background: oklch(0.16 0.012 65);
+  --foreground: oklch(0.94 0.012 85);
 
   --primary: var(--foreground);
   --primary-foreground: var(--background);
@@ -106,9 +106,9 @@
     background-color: var(--background);
     background-image:
       linear-gradient(
-        color-mix(in oklch, var(--background) 39%, transparent),
-        color-mix(in oklch, var(--background) 68%, transparent),
-        color-mix(in oklch, var(--background) 52%, transparent)
+        color-mix(in oklch, var(--background) 38%, transparent),
+        color-mix(in oklch, var(--background) 55%, transparent),
+        color-mix(in oklch, var(--background) 39%, transparent)
       ),
       url("./assets/pergaminho.jpg");
     background-size: cover;
@@ -120,8 +120,8 @@
   .dark body {
     background-image:
       linear-gradient(
-        color-mix(in oklch, var(--background) 82%, transparent),
-        color-mix(in oklch, var(--background) 82%, transparent)
+        color-mix(in oklch, var(--background) 92%, transparent),
+        color-mix(in oklch, var(--background) 92%, transparent)
       ),
       url("./assets/pergaminho.jpg");
   }
