@@ -1,6 +1,8 @@
 import { PADRAO, VERSOES } from "./constantes";
 import type { Estado, Rota } from "./tipos";
 
+const CHAVE_ULTIMA_ROTA = "biblia:ultima-rota";
+
 function segmentosDaUrl(): string[] {
   const base = import.meta.env.BASE_URL;
   const caminho = window.location.pathname.startsWith(base)
@@ -42,6 +44,72 @@ export function lerRota(): Rota {
       capitulo: Number.isInteger(capitulo) && capitulo > 0 ? capitulo : PADRAO.capitulo,
     },
   };
+}
+
+function ehVersaoConhecida(versao: string): boolean {
+  return VERSOES.some((v) => v.id === versao);
+}
+
+/** A URL atual aponta explicitamente para leitura? (link direto) */
+function urlTemLeitura(): boolean {
+  const [, livro, segmentoCapitulo] = segmentosDaUrl();
+  return Boolean(livro && segmentoCapitulo);
+}
+
+function lerUltimaRota(): Rota | null {
+  try {
+    const bruto = localStorage.getItem(CHAVE_ULTIMA_ROTA);
+    if (!bruto) return null;
+
+    const dados = JSON.parse(bruto) as {
+      pagina?: string;
+      versao?: string;
+      estado?: Partial<Estado>;
+    };
+    if (!dados || typeof dados !== "object") return null;
+
+    if (dados.pagina === "sumario") {
+      return typeof dados.versao === "string" && ehVersaoConhecida(dados.versao)
+        ? { pagina: "sumario", versao: dados.versao }
+        : null;
+    }
+
+    const estado = dados.estado;
+    if (dados.pagina === "leitura" && estado) {
+      const { versao, livro, capitulo } = estado;
+      const valido =
+        typeof versao === "string" &&
+        ehVersaoConhecida(versao) &&
+        typeof livro === "string" &&
+        livro.length > 0 &&
+        typeof capitulo === "number" &&
+        Number.isInteger(capitulo) &&
+        capitulo > 0;
+      if (valido) return { pagina: "leitura", estado: estado as Estado };
+    }
+
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/** Salva a última rota visitada para retomar depois. */
+export function salvarUltimaRota(rota: Rota): void {
+  try {
+    localStorage.setItem(CHAVE_ULTIMA_ROTA, JSON.stringify(rota));
+  } catch {
+    // armazenamento indisponível (modo privado/cota); segue sem persistir
+  }
+}
+
+/**
+ * Rota inicial do app. Links diretos têm prioridade; em URLs neutras
+ * (raiz ou sumário), retoma a última rota visitada.
+ */
+export function lerRotaInicial(): Rota {
+  if (urlTemLeitura()) return lerRota();
+  return lerUltimaRota() ?? lerRota();
 }
 
 /** Compatibilidade: retorna um estado de leitura (usado onde faz sentido). */

@@ -11,6 +11,8 @@ import {
   escreverUrl,
   escreverUrlSumario,
   lerRota,
+  lerRotaInicial,
+  salvarUltimaRota,
   sincronizarUrl,
   sincronizarUrlSumario,
   vizinho,
@@ -19,7 +21,7 @@ import {
 } from "@/lib/biblia";
 
 export default function App() {
-  const [rota, setRota] = useState<Rota>(lerRota);
+  const [rota, setRota] = useState<Rota>(lerRotaInicial);
   const versao = rota.pagina === "leitura" ? rota.estado.versao : rota.versao;
   const indice = useIndice(versao);
   const { escuro, alternarTema } = useTema();
@@ -46,6 +48,11 @@ export default function App() {
       sincronizarUrlSumario(versao);
     }
   }, [rota.pagina, versao, estadoLeitura]);
+
+  // Lembra a última rota para retomar de onde parou.
+  useEffect(() => {
+    salvarUltimaRota(rota);
+  }, [rota]);
 
   // Suporta o botão voltar/avançar do navegador.
   useEffect(() => {
